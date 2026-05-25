@@ -1,0 +1,154 @@
+    /* sidebar information */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 18.75rem; /* 300px */
+        max-width: 95vw;
+        height: 100vh;
+        outline: var(--outline);
+        background-color: var(--cream);
+        overflow-x: visible;
+        z-index: 50;
+        transform: translateX(calc(100% + (var(--outline-width))));
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        z-index: 53;
+    }
+
+    .sidebar-toggle {
+        position: absolute;
+        right: 100%;
+        transform-origin: top right;
+        transform: rotate(-90deg) translateY(-100%);
+        border: var(--outline);
+        border-radius: 0.5rem 0.5rem 0 0;
+        padding: 0.5rem;
+    }
+
+    .sidebar-toggle h2 {
+        line-height: 1;
+        margin: 0;
+        color: var(--cream);
+        text-transform: uppercase;
+    }
+
+    .upcoming .sidebar-toggle {
+        bottom: 15vh;
+        background-color: var(--navy);
+    }
+
+    .guides .sidebar-toggle {
+        bottom: calc(15vh + 6rem);
+        background-color: var(--purple);
+    }
+
+    .squiddo-toggle-side {
+        position: absolute;
+        right: 100%;
+        bottom: calc(15vh + 14rem);
+        transform-origin: top right;
+        transform: rotate(-90deg) translateY(-80%);
+        transition: transform 0.3s ease;
+        overflow: visible;
+        margin: 0;
+        border: none;
+        background-color: transparent;
+    }
+
+    .open .squiddo-toggle-side {
+        transform: rotate(-90deg) translateY(-100%);
+    }
+
+    .squiddo-toggle-side :global(svg) {
+        max-height: 4rem;
+        width: auto;
+        display: block;
+    }
+
+    .sidebar-content {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        /* padding: 2vw; */
+    }
+
+    .overlay {
+        position: fixed;
+        z-index: 49;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        background-color: var(--cream);
+        opacity: 50%;
+    }
+
+    .squiddo-drawer {
+        position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: top;
+        flex-direction: column;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .squiddo-drawer.open {
+        transform: translateX(0);
+        z-index: 53;
+    }
+
+    .squiddo-header {
+        display: flex; 
+        gap: auto;
+        margin: 5vw;
+        margin-bottom: 1vw;
+    }
+
+    .squiddo-wrapper {
+        position: fixed; 
+        display: flex; 
+        flex-direction: column; 
+        top: 0; left: 0; 
+        overflow-y: auto; 
+        height: 100vh;
+        width: 100vw; 
+        z-index: 55;
+        overscroll-behavior-y: contain;
+    }
+
+        
+    .squiddo-toggle-interior {
+        /* align-self: flex-end; */
+        margin-left: auto;
+    }
+
+    .tank-container {
+        display: block;
+        height: calc(90vh + min(3vw, 3vh) * 2 + 3px);
+        /* height: fit-content; */
+    }
+
+    .squiddo-header, .tank-container {
+        flex-shrink: 0; 
+    }
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        grid-auto-flow: row;
+        gap: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        /* phone screens 320-480px, 375px standardish  */
+    }

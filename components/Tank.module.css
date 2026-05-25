@@ -1,0 +1,420 @@
+:root {
+    /* tank borders */
+    --thick: min(3vw, 3vh);
+    --len: min(7vw, 7vh);
+    --mouth: #DF8D99;
+}
+
+.tank button {
+    flex: 1;
+    border-radius: 10px;
+    padding: 2%;
+    border: transparent;
+    color: var(--navy);
+}
+
+.tank {
+    position: relative;
+    width: 90vw;
+    height: calc(90vh + var(--thick) / 2);
+    background-color: var(--blue);
+    /* margin: auto; */
+    border-radius: 15px;
+    border: 3px solid var(--navy);
+    overflow: hidden;
+    z-index: 0;
+    border-top: calc(var(--thick) + 3px) solid var(--navy);
+}
+
+.tank::before {
+    /* highlight on tank */
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background-color: var(--cream);
+    border-radius: 0 0 50% 50% / 0 0 30% 30%;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.tank-back {
+    z-index: 1;
+    width: 72%;
+    height: 100%;
+    margin: auto;
+    border-left: 3px solid var(--navy);
+    border-right: 3px solid var(--navy);
+}
+
+.yellow {
+    position: absolute;
+    bottom: 3%;
+    width: 100%;
+    height: 20%;
+    background-color: var(--cream);
+    border-radius: 15px 15px 0 0;
+    transform: perspective(10rem) rotateX(20deg);
+    transform-origin: bottom;
+    border-left: 4px solid var(--navy);
+    border-right: 4px solid var(--navy);
+    border-top: 4px solid var(--navy);
+}
+
+.yellow-bottom {
+    position: absolute;
+    width: 100%;
+    height: 3%;
+    bottom: 0;
+    border-top: 3px solid var(--navy);
+    background-color: var(--yellow);
+}
+
+.tank-wrapper {
+    /* this is just for the borders bc actual tank has overflow hidden */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    z-index: 50;
+    width: calc(90vw + var(--thick));
+    height: calc(90vh + var(--thick)*2 + 3px);
+    margin: auto;
+}
+
+.tank-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--len); 
+    height: var(--thick);
+    background: var(--navy);
+    border-radius: 999px;
+    box-shadow: 
+        calc(calc(90vw + var(--thick)) - var(--len)) 0 0 0 var(--navy),
+        0 calc(90vh + var(--thick) + 3px) 0 0 var(--navy),
+        calc(calc(90vw + var(--thick)) - var(--len)) calc(90vh + var(--thick) + 3px) 0 0 var(--navy);
+    z-index: 20;
+}
+
+.tank-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--thick);
+    height: var(--len);
+    background: var(--navy);
+    border-radius: 999px;
+    box-shadow: 
+        calc(calc(90vw + var(--thick)) - var(--thick)) 0 0 0 var(--navy), /* top right */
+        0 calc(calc(90vh + var(--thick)*2) - var(--len)) 0 0 var(--navy), /* bottom left */
+        calc(calc(90vw + var(--thick)) - var(--thick)) calc(calc(90vh + var(--thick)*2) - var(--len)) 0 0 var(--navy); /* bottom right */
+}
+
+.tank-grid {
+    position: absolute;
+    /* height: calc(90vh - min(10vw, 10vh)); */
+    inset: min(10vw, 10vh) min(5vw, 5vh);
+    z-index: 2;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 2fr 2fr 2fr 1.5fr;
+    grid-template-rows: auto repeat(2, 1fr) auto;
+    grid-template-areas:
+        "H A A A"
+        "H B C D"
+        "H E E D"
+        "H F G D";
+}
+
+@media (max-width: 834px) {
+    .tank-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto repeat(3, 1fr) auto;
+        grid-template-areas:
+            "A A"
+            "B D"
+            "C D"
+            "H E"
+            "F G";
+    }
+    .squiddo-wrapper {
+        height: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: row-reverse !important;
+        align-items: flex-start !important;
+        gap: 1vw !important;
+        animation: float 4s ease-in-out alternate infinite !important;
+    }
+    .squiddo svg {
+        max-height: 18vh;
+    }
+    .text-bubble {
+        max-height: 100% !important;
+        aspect-ratio: none;
+        width: 100% !important;
+    }
+}
+
+.tank-grid > *:not(:first-child) {
+    /* opacity: 0.2; */
+    border: 3px solid var(--navy);
+    border-radius: 15px;
+    padding: min(2vw, 2vh);
+}
+
+.tank-grid > * > h4 {
+    font-size: clamp(1.094rem, 0.865rem + 1.15vi, 1.67rem);
+    text-decoration: underline; 
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 400;
+}
+
+.mood { 
+    grid-area: A; 
+    font-size: clamp(2rem, min(8vw, 8vh), 4rem);
+    line-height: 0.67;
+}
+
+.pomodoro { 
+    grid-area: B; 
+    background-color: color-mix(in srgb, var(--yellow), transparent 30%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pomodoro h3 {
+    /* font-size: clamp(1.709rem, 1.181rem + 2.64vi, 2.969rem); */
+    /* font-size: clamp(2.671rem, 1.541rem + 5.65vi, 5.278rem); */
+    font-size: clamp(2.136rem, 1.37rem + 3.83vi, 3.959rem);
+    margin: 0 auto;
+    font-style: italic;
+}
+
+.pomodoro .buttons {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.pomodoro .buttons button {
+    background-color: color-mix(in srgb, var(--navy), transparent 93%);
+}
+
+.pomodoro .buttons button:first-child {
+    background-color: color-mix(in srgb, var(--cream), transparent 50%);
+    transition: filter 0.2s ease;
+}
+
+.pomodoro .buttons button:first-child:hover {
+    filter: brightness(0.9);
+}
+
+.pomodoro .buttons button:first-child:active {
+    filter: brightness(0.8);
+}
+
+.pomodoro .buttons button:last-child:hover {
+    transition: background-color 0.2s ease;
+}
+
+.pomodoro .buttons button:last-child:hover {
+    background-color: color-mix(in srgb, var(--navy), transparent 85%);
+}
+
+.pomodoro .buttons button:last-child:active {
+    background-color: color-mix(in srgb, var(--navy), transparent 80%);
+}
+
+.tasks { 
+    grid-area: C; 
+    background-color: color-mix(in srgb, var(--purple), transparent 30%);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    /* overflow-x: hidden; */
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.tasks button {
+    height: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+    text-align: left;
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+.tasks button:hover {
+    text-decoration: line-through;
+}
+
+.zone { 
+    grid-area: D; 
+    background-color: color-mix(in srgb, 
+        color-mix(in srgb, var(--navy), var(--cream) 65%), 
+    transparent 20%);
+}
+
+.zone h3 {
+    font-size: clamp(1.368rem, 1.015rem + 1.76vi, 2.227rem);
+    /* font-size: clamp(1.709rem, 1.181rem + 2.64vi, 2.969rem); */
+    line-height: 0.75;
+}
+
+.badges { 
+    grid-area: E; 
+    min-width: 0;
+    background-color: color-mix(in srgb, 
+        color-mix(in srgb, var(--navy), var(--blue) 75%), 
+    transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.badge-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.badge-title {
+    font-size: clamp(0.875rem, 0.741rem + 0.67vi, 1.25rem);
+}
+
+.badges {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - min(4vw, 4vh));
+    gap: 0.5rem;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.badges button {
+    background-color: color-mix(in srgb, var(--navy), transparent 93%);
+    height: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+    text-align: left;
+    padding: 1%;
+}
+
+.badges button img {
+    height: calc(1.5 * clamp(0.875rem, 0.741rem + 0.67vi, 1.25rem));
+}
+
+.badges button:hover {
+    transition: background-color 0.2s ease;
+}
+
+.badges button:hover {
+    background-color: color-mix(in srgb, var(--navy), transparent 85%);
+}
+
+.badges button:active {
+    background-color: color-mix(in srgb, var(--navy), transparent 80%);
+}
+
+.edit {
+    background-color: color-mix(in srgb, 
+        color-mix(in srgb, var(--navy), var(--cream)), 
+    transparent 30%);
+    font-size: clamp(0.875rem, 0.741rem + 0.67vi, 1.25rem);
+    font-family: 'Instrument Sans', sans-serif;
+    text-decoration: underline;
+    padding: min(1.5vw, 1.5vh) min(2vw, 2vh) !important;
+    text-align: left;
+}
+
+.friend-settings { 
+    grid-area: F; 
+}
+
+.squiddo-settings { 
+    grid-area: G; 
+}
+
+.squiddo { 
+    grid-area: H; 
+    border: none !important;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.squiddo-wrapper {
+    max-width: 100%;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: max(1rem, 3vw);
+    animation: float 10s ease-in-out alternate infinite;
+    max-height: 100%;
+    /* height: fit-content; */
+}
+
+@keyframes float {
+    0% {
+        top: 0;
+        transform: translateY(0);
+    }
+    100% {
+        top: 100%;
+        transform: translateY(-100%);
+    }
+}
+
+.squiddo svg {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    flex: 1 1 auto;
+    min-height: 2rem;
+}
+
+.text-bubble {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    line-height: 1;
+    width: auto;
+    padding: 5%;
+    aspect-ratio: 1.5;
+    max-height: 50%;
+    border-radius: 30% / 45%;
+    background-color: var(--cream);
+    border: 3px solid var(--navy);
+    overflow: visible;
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+.text-bubble::after {
+    content: "";
+    position: absolute;
+    right: 50%;
+    top: 100%;
+    width: 10%;
+    height: 20%;
+    background-color: var(--cream);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    border-left: 3px solid var(--navy);
+    border-right: 3px solid var(--navy);
+    border-bottom: 3px solid var(--navy);
+    /* transform: rotate(4deg) translateY(-0.5px); */
+}
